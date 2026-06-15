@@ -34,7 +34,7 @@ class _AccordionMnmlWrapperState extends State<AccordionMnmlWrapper> {
   @override
   void initState() {
     super.initState();
-    expandedStates = widget.items.map((e) => e.initallyExpanded).toList();
+    expandedStates = widget.items.map((e) => e.initiallyExpanded).toList();
   }
 
   /// Handles item header taps to toggle expansion states.
@@ -76,7 +76,7 @@ class _AccordionMnmlWrapperState extends State<AccordionMnmlWrapper> {
           dividerThickness: item.dividerThickness,
           titleTextStyle: item.titleTextStyle,
           boxShadows: item.boxShadows,
-          initallyExpanded: expandedStates[index],
+          initiallyExpanded: expandedStates[index],
           onHeaderTap: () => _handleItemTapped(index),
           child: item.child,
         );

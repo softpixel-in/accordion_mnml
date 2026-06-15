@@ -38,15 +38,22 @@ class AccordionMnmlItem extends StatefulWidget {
   /// Border width of the accordion container.
   final double? borderWidth;
 
-  /// Color of the optional divider inside the accordion.
+  /// Color of the divider shown between the header and body when expanded.
+  ///
+  /// If `null`, no divider is rendered and a small spacing is used instead.
   final Color? dividerColor;
 
   /// Whether the accordion should be initially expanded.
   ///
+  /// When used inside [AccordionMnmlWrapper], this value is also used to
+  /// drive expansion state externally on rebuild.
+  ///
   /// Defaults to `false`.
-  final bool initallyExpanded;
+  final bool initiallyExpanded;
 
-  /// Divider line thickness if [dividerColor] is used.
+  /// Thickness of the divider line rendered between the header and body.
+  ///
+  /// Only applies when [dividerColor] is set.
   final double? dividerThickness;
 
   /// Optional list of [BoxShadow] applied to the container.
@@ -68,7 +75,7 @@ class AccordionMnmlItem extends StatefulWidget {
   /// The [child] widget is required.
   const AccordionMnmlItem({
     super.key,
-    this.title = "Accordion Item",
+    this.title = 'Accordion Item',
     required this.child,
     this.animationDuration = const Duration(milliseconds: 400),
     this.boxShadows,
@@ -84,7 +91,7 @@ class AccordionMnmlItem extends StatefulWidget {
     this.dividerThickness,
     this.titleTextStyle,
     this.onHeaderTap,
-    this.initallyExpanded = false,
+    this.initiallyExpanded = false,
   });
 
   @override
@@ -100,7 +107,7 @@ class _AccordionMnmlItemState extends State<AccordionMnmlItem>
   @override
   void initState() {
     super.initState();
-    _expanded = widget.initallyExpanded;
+    _expanded = widget.initiallyExpanded;
     _controller = AnimationController(
       vsync: this,
       duration: widget.animationDuration,
@@ -113,8 +120,13 @@ class _AccordionMnmlItemState extends State<AccordionMnmlItem>
   @override
   void didUpdateWidget(covariant AccordionMnmlItem oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.initallyExpanded != oldWidget.initallyExpanded) {
-      _expanded = widget.initallyExpanded;
+    // Sync animation duration if it changes after initial build.
+    if (widget.animationDuration != oldWidget.animationDuration) {
+      _controller.duration = widget.animationDuration;
+    }
+    // Allow external control of expanded state via initiallyExpanded.
+    if (widget.initiallyExpanded != oldWidget.initiallyExpanded) {
+      _expanded = widget.initiallyExpanded;
       if (_expanded) {
         _controller.forward();
       } else {
@@ -146,6 +158,7 @@ class _AccordionMnmlItemState extends State<AccordionMnmlItem>
 
   @override
   Widget build(BuildContext context) {
+    final radius = widget.borderRadius ?? 10.0;
     return AnimatedContainer(
       duration: widget.animationDuration,
       margin: widget.margin ??
@@ -154,7 +167,7 @@ class _AccordionMnmlItemState extends State<AccordionMnmlItem>
           const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
       decoration: BoxDecoration(
         color: widget.backgroundColor ?? Theme.of(context).cardColor,
-        borderRadius: BorderRadius.circular(widget.borderRadius ?? 10),
+        borderRadius: BorderRadius.circular(radius),
         border: Border.all(
           color: widget.borderColor ?? Colors.black12,
           width: widget.borderWidth ?? 1,
@@ -162,7 +175,7 @@ class _AccordionMnmlItemState extends State<AccordionMnmlItem>
         boxShadow: widget.boxShadows ??
             [
               BoxShadow(
-                color: Colors.black.withOpacity(0.05),
+                color: Colors.black.withValues(alpha: 0.05),
                 blurRadius: 5,
                 offset: const Offset(0, 2),
               ),
@@ -170,37 +183,54 @@ class _AccordionMnmlItemState extends State<AccordionMnmlItem>
       ),
       child: Column(
         children: [
-          InkWell(
-            onTap: _toggle,
-            child: Row(
-              children: [
-                if (widget.headerPrefixIcon != null) ...[
-                  widget.headerPrefixIcon!,
-                  const SizedBox(width: 8),
-                ],
-                Expanded(
-                  child: Text(
-                    widget.title,
-                    style: widget.titleTextStyle ??
-                        const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
+          // Wrap with Material so the InkWell ripple is not clipped
+          // by the parent BoxDecoration.
+          Material(
+            color: widget.headerBackgroundColor ?? Colors.transparent,
+            borderRadius: BorderRadius.circular(radius),
+            child: InkWell(
+              onTap: _toggle,
+              borderRadius: BorderRadius.circular(radius),
+              child: Row(
+                children: [
+                  if (widget.headerPrefixIcon != null) ...[
+                    widget.headerPrefixIcon!,
+                    const SizedBox(width: 8),
+                  ],
+                  Expanded(
+                    child: Text(
+                      widget.title,
+                      style: widget.titleTextStyle ??
+                          const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                          ),
+                    ),
                   ),
-                ),
-                RotationTransition(
-                  turns: Tween(begin: 0.0, end: 0.5).animate(_animation),
-                  child: const Icon(Icons.keyboard_arrow_down),
-                ),
-              ],
+                  RotationTransition(
+                    turns: Tween(begin: 0.0, end: 0.5).animate(_animation),
+                    child: const Icon(Icons.keyboard_arrow_down),
+                  ),
+                ],
+              ),
             ),
           ),
           SizeTransition(
             sizeFactor: _animation,
-            axisAlignment: -1,
-            child: Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: widget.child,
+            alignment: Alignment.topCenter,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (widget.dividerColor != null)
+                  Divider(
+                    color: widget.dividerColor,
+                    thickness: widget.dividerThickness ?? 1,
+                    height: 16,
+                  )
+                else
+                  const SizedBox(height: 8),
+                widget.child,
+              ],
             ),
           ),
         ],

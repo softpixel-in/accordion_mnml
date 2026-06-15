@@ -29,3 +29,36 @@ migrate_working_dir/
 .flutter-plugins-dependencies
 /build/
 /coverage/
+
+# Platform-specific build artifacts
+/ios/build/
+/linux/build/
+/macos/Flutter/GeneratedPluginRegistrant.swift
+/web/flutter_service_worker.js
+/windows/flutter/generated_plugin_registrant.cc
+/windows/flutter/generated_plugin_registrant.h
+/windows/flutter/generated_plugins.cmake
+/windows/flutter/flutter_export_environment.sh
+
+# Dependencies
+.dart_tool/
+.pub-cache/
+.pub/
+
+# Other build artifacts
+/build/
+/coverage/
+
+# Generated API documentation
+/doc/api/
+
+# IDE configuration
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Operating system files
+.DS_Store
+Thumbs.db

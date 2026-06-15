@@ -1,3 +1,7 @@
+## 1.1.0
+
+* Accordion Item Correction
+
 ## 1.0.0
 
-* TODO: Describe initial release.
+* initial release.

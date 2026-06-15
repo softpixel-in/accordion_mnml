@@ -8,15 +8,14 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'Accordion Demo',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: const MyHomePage(title: 'Accordion Demo'),
     );
   }
 }
@@ -44,18 +43,27 @@ class _MyHomePageState extends State<MyHomePage> {
               isOneAtATime: false,
               items: [
                 AccordionMnmlItem(
-                  title: "Test",
-                  headerPrefixIcon: Icon(Icons.leaderboard, size: 12),
-                  child: Text("data"),
+                  title: 'With Prefix Icon',
+                  headerPrefixIcon: const Icon(Icons.leaderboard, size: 12),
+                  child: const Text('Content for item 1'),
                 ),
-                AccordionMnmlItem(title: "TesT 2",backgroundColor: Colors.amber, child: Text("data"),),
-                AccordionMnmlItem(title: "Test 3",boxShadows: [
-                  BoxShadow(
-                    color: Colors.red.withAlpha(30),
-                    blurRadius: 10,
-                    offset: Offset(10, 10)
-                  ),
-                ], child: Text("data"),),
+                AccordionMnmlItem(
+                  title: 'Custom Background',
+                  backgroundColor: Colors.amber,
+                  child: const Text('Content for item 2'),
+                ),
+                AccordionMnmlItem(
+                  title: 'Custom Shadow & Divider',
+                  dividerColor: Colors.red.shade200,
+                  boxShadows: [
+                    BoxShadow(
+                      color: Colors.red.withValues(alpha: 0.12),
+                      blurRadius: 10,
+                      offset: const Offset(10, 10),
+                    ),
+                  ],
+                  child: const Text('Content for item 3'),
+                ),
               ],
             ),
           ],
