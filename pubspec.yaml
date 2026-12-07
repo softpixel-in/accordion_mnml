@@ -1,6 +1,6 @@
 name: accordion_mnml
 description: "A minimal Accordion widget with smooth opening animations. And Platform Independent UI Packages."
-version: 1.1.0
+version: 1.1.1
 homepage: https://github.com/softpixel-in/accordion_mnml
 
 environment:
