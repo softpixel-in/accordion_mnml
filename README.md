@@ -140,9 +140,9 @@ class MyHomePage extends StatelessWidget {
 ## 🎥 Demo
 
 <p align="center">
-    <img src="https://raw.githubusercontent.com/Najeer-k11/accordion_mnml/main/demos/demo_photo.png" width="400">
+    <img src="https://raw.githubusercontent.com/softpixel-in/accordion_mnml/main/demos/demo_photo.png" width="400">
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Najeer-k11/accordion_mnml/main/demos/demo_video.mp4" width="300">
+  <img src="https://raw.githubusercontent.com/softpixel-in/accordion_mnml/main/demos/demo_video.mp4" width="300">
 </p>
